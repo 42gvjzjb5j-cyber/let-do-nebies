@@ -1,0 +1,130 @@
+
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11142b">
+  <title>LET — Slová, ktoré lietajú</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="star s1">✦</span>
+    <span class="star s2">✧</span>
+    <span class="star s3">✦</span>
+    <span class="star s4">✧</span>
+    <span class="cloud cloud-a"></span>
+    <span class="cloud cloud-b"></span>
+  </div>
+
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="LET domov">
+        <span class="brand-mark">✦</span> LET
+      </a>
+      <span class="tagline">Slová, ktoré lietajú</span>
+    </header>
+
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="eyebrow">✨ KAŽDÝ DEŇ NOVÁ VÝZVA</div>
+        <h1>Nechaj svoje<br><span>slová vzlietnuť.</span></h1>
+        <p>Odpovedz jedným slovom. Čím menej ľudí napadne to isté, tým vyššie tvoje slovo vyletí!</p>
+
+        <div class="rank-preview">
+          <div><span>⭐</span><b>HVIEZDA</b><small>najvzácnejšie</small></div>
+          <div><span>🌙</span><b>MESIAC</b><small>vzácne</small></div>
+          <div><span>☁️</span><b>OBLAK</b><small>časté</small></div>
+          <div><span>☀️</span><b>SLNKO</b><small>najčastejšie</small></div>
+        </div>
+
+        <button id="startBtn" class="primary-btn">
+          Začať hrať <span>→</span>
+        </button>
+        <p class="tiny-note">10 otázok · 25 sekúnd na každú · bez registrácie</p>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-head">
+        <div class="progress-label">
+          <span id="questionNumber">OTÁZKA 1 / 10</span>
+          <span id="answeredCount">0 / 10</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="timer-wrap">
+        <div id="timerRing" class="timer-ring">
+          <span id="timer">25</span>
+        </div>
+        <span>SEKÚND</span>
+      </div>
+
+      <div class="question-card">
+        <div class="eyebrow">TVOJA OTÁZKA</div>
+        <h2 id="questionText">Načítavam otázku…</h2>
+        <p>Napíš prvé slovo, ktoré ti napadne.</p>
+
+        <form id="answerForm">
+          <input
+            id="answerInput"
+            type="text"
+            maxlength="32"
+            autocomplete="off"
+            placeholder="Tvoje jedno slovo…"
+            aria-label="Tvoja odpoveď"
+          >
+          <button class="send-btn" type="submit" aria-label="Odoslať odpoveď">➜</button>
+        </form>
+
+        <div id="inputHint" class="input-hint">
+          Stačí jedno slovo. Máš 25 sekúnd!
+        </div>
+      </div>
+
+      <div class="game-foot">
+        <span>✦ LET</span>
+        <span>Odpovedz spontánne.</span>
+      </div>
+    </section>
+
+    <section id="flightScreen" class="screen">
+      <div class="flight-content">
+        <div class="eyebrow">TVOJE SLOVO VZLIETA</div>
+        <div id="flyingIcon" class="flying-icon">⭐</div>
+        <div id="flyingWord" class="flying-word">slovo</div>
+        <div id="rankName" class="rank-name">HVIEZDA</div>
+        <p id="rankDescription">Toto slovo je naozaj vzácne!</p>
+        <button id="nextBtn" class="primary-btn">
+          Ďalšia otázka <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="eyebrow">🎉 DOKONČENÉ</div>
+      <h1>Tvoj dnešný<br><span>LET.</span></h1>
+      <p class="result-intro">Pozri sa, ako vysoko vyleteli tvoje slová.</p>
+
+      <div id="resultsList" class="results-list"></div>
+
+      <div class="stats-card">
+        <div><strong id="starCount">0</strong><span>⭐ Hviezdy</span></div>
+        <div><strong id="moonCount">0</strong><span>🌙 Mesiace</span></div>
+        <div><strong id="cloudCount">0</strong><span>☁️ Oblaky</span></div>
+        <div><strong id="sunCount">0</strong><span>☀️ Slnká</span></div>
+      </div>
+
+      <button id="againBtn" class="primary-btn">
+        Zahrať znova <span>↻</span>
+      </button>
+      <p class="tiny-note">Výsledky sa ukladajú iba v tomto prehliadači.</p>
+    </section>
+  </main>
+</body>
+</html>
